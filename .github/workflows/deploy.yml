@@ -1,4 +1,5 @@
 name: ci-cd
+
 on:
   pull_request:
   push:
@@ -9,7 +10,8 @@ permissions:
   contents: read
 
 jobs:
-  test:
+  validate-data:
+    name: Validate Data
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -18,7 +20,27 @@ jobs:
           python-version: "3.12"
           cache: pip
       - run: pip install -r requirements.txt
-      - run: pytest -q -m "not live"
+      - run: python -m pytest -q tests/test_data.py
+
+  test-and-compliance:
+    name: Test & Compliance
+    needs: validate-data
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - run: python -m pytest -q -m "not live"
+
+  build-frontend:
+    name: Build Frontend
+    needs: test-and-compliance
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: "20"
@@ -27,16 +49,35 @@ jobs:
       - working-directory: frontend
         run: npm ci && npm run build
 
-  deploy:
-    needs: test
-    # Skipped until AWS_REGION is configured in GitHub Actions Variables
+  verify-eval:
+    name: Verify Eval Artifacts
+    needs: build-frontend
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate evaluation & demo JSONs
+        run: |
+          python -c "
+          import json, pathlib
+          for p in [
+              'results/eval_summary.json',
+              'results/eval_matrix.json',
+              'results/eval_hard_negatives.json',
+              'results/eval_failures.json',
+              'frontend/public/demo/examples.json',
+          ]:
+              data = json.loads(pathlib.Path(p).read_text(encoding='utf-8'))
+              assert data, f'Empty JSON: {p}'
+              print('OK:', p)
+          "
+
+  build-and-push:
+    name: Build & Push Image
+    needs: verify-eval
     if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && vars.AWS_REGION != ''
     runs-on: ubuntu-latest
-    permissions:
-      contents: read
-    concurrency:
-      group: deploy
-      cancel-in-progress: false
+    outputs:
+      image_uri: ${{ steps.image.outputs.uri }}
     steps:
       - uses: actions/checkout@v4
       - uses: aws-actions/configure-aws-credentials@v4
@@ -60,11 +101,25 @@ jobs:
             docker push "$IMAGE"
           fi
           echo "uri=$IMAGE" >> "$GITHUB_OUTPUT"
+
+  deploy:
+    name: Deploy & Smoke Test
+    needs: build-and-push
+    runs-on: ubuntu-latest
+    concurrency:
+      group: deploy
+      cancel-in-progress: false
+    steps:
+      - uses: aws-actions/configure-aws-credentials@v4
+        with:
+          aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          aws-region: ${{ vars.AWS_REGION }}
       - id: ecs
         uses: aws-actions/amazon-ecs-deploy-express-service@v1
         with:
           service-name: bahubhasha
-          image: ${{ steps.image.outputs.uri }}
+          image: ${{ needs.build-and-push.outputs.image_uri }}
           execution-role-arn: ${{ vars.EXECUTION_ROLE_ARN }}
           infrastructure-role-arn: ${{ vars.INFRA_ROLE_ARN }}
           container-port: 8080

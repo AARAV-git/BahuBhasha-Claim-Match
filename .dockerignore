@@ -4,4 +4,7 @@
 infra
 tests
 **/__pycache__
+.pytest_cache
 data/raw
+frontend/node_modules
+frontend/dist

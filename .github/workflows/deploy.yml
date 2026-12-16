@@ -38,6 +38,8 @@ jobs:
     concurrency:
       group: deploy
       cancel-in-progress: false
+    env:
+      AWS_STS_REGIONAL_ENDPOINTS: regional
     steps:
       - uses: actions/checkout@v4
       - uses: aws-actions/configure-aws-credentials@v4

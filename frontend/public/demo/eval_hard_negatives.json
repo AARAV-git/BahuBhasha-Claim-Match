@@ -1,0 +1,34 @@
+{
+  "categories": [
+    {
+      "type": "same",
+      "count": 5,
+      "model_only_accuracy": 1.0,
+      "with_checks_accuracy": 1.0
+    },
+    {
+      "type": "number",
+      "count": 3,
+      "model_only_accuracy": 0.3333,
+      "with_checks_accuracy": 1.0
+    },
+    {
+      "type": "negation",
+      "count": 3,
+      "model_only_accuracy": 0.0,
+      "with_checks_accuracy": 1.0
+    },
+    {
+      "type": "same_topic",
+      "count": 2,
+      "model_only_accuracy": 0.5,
+      "with_checks_accuracy": 0.5
+    },
+    {
+      "type": "romanized",
+      "count": 2,
+      "model_only_accuracy": 0.5,
+      "with_checks_accuracy": 0.5
+    }
+  ]
+}

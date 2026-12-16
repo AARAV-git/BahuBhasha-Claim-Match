@@ -1,0 +1,16 @@
+text_a,text_b,label,type,lang_a,lang_b
+The bank will be closed on 15 August.,बैंक 15 अगस्त को बंद रहेगा।,1,same,eng,hin
+The bank will be closed on 15 August.,बैंक 16 अगस्त को बंद रहेगा।,0,number,eng,hin
+Drinking hot water cures dengue.,गर्म पानी पीने से डेंगू ठीक नहीं होता।,0,negation,eng,hin
+The government is giving free laptops to students.,सरकार छात्रों को मुफ्त साइकिल दे रही है।,0,same_topic,eng,hin
+Schools will reopen on 10 July.,स्कूल 10 जुलाई को फिर से खुलेंगे।,1,same,eng,hin
+Schools will reopen on 10 July.,स्कूल 20 जुलाई को फिर से खुलेंगे।,0,number,eng,hin
+The vaccine is safe for children.,बच्चों के लिए टीका सुरक्षित नहीं है।,0,negation,eng,hin
+Free bus travel for women starts Monday.,महिलाओं के लिए मुफ्त बस यात्रा सोमवार से शुरू होगी।,1,same,eng,hin
+Free bus travel for women starts Monday.,महिलाओं के लिए मुफ्त ट्रेन यात्रा सोमवार से शुरू होगी।,0,same_topic,eng,hin
+Garam pani peene se dengue theek nahi hota.,गर्म पानी पीने से डेंगू ठीक नहीं होता।,1,romanized,hin,hin
+Kal school band rahega.,कल स्कूल बंद रहेगा।,1,romanized,hin,hin
+Train 12951 is delayed by 2 hours.,ट्रेन 12951 दो घंटे की देरी से चल रही है।,1,same,eng,hin
+Train 12951 is delayed by 2 hours.,ट्रेन 12952 दो घंटे की देरी से चल रही है।,0,number,eng,hin
+Electricity will be cut in Sector 5 tomorrow.,நாளை செக்டர் 5-ல் மின்சாரம் துண்டிக்கப்படும்.,1,same,eng,tam
+Electricity will be cut in Sector 5 tomorrow.,రేపు సెక్టార్ 5లో విద్యుత్ కోత ఉండదు.,0,negation,eng,tel

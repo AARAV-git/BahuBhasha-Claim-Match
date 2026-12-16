@@ -1,0 +1,170 @@
+{
+  "examples": [
+    {
+      "id": "hindi-bank-holiday",
+      "label": "Hindi · Bank holiday (15 Aug)",
+      "lang": "hin",
+      "script": "Deva",
+      "note": "Cross-lingual match across English, Telugu, Tamil",
+      "query": "बैंक 15 अगस्त को बंद रहेगा।",
+      "response": {
+        "query": "बैंक 15 अगस्त को बंद रहेगा।",
+        "detected_script": "Deva",
+        "query_lang": "hin",
+        "guessed_lang": "hin",
+        "model_calls_made": 0,
+        "matches": [
+          {
+            "sentence_id": 101,
+            "lang_code": "eng",
+            "lang_name": "English",
+            "native_name": "English",
+            "script": "Latn",
+            "domain": "public-notice",
+            "text": "The bank will be closed on 15 August.",
+            "score": 0.9142,
+            "threshold_used": 0.74,
+            "threshold_source": "pair:hin-eng",
+            "passed": true,
+            "flags": []
+          },
+          {
+            "sentence_id": 101,
+            "lang_code": "tel",
+            "lang_name": "Telugu",
+            "native_name": "తెలుగు",
+            "script": "Telu",
+            "domain": "public-notice",
+            "text": "ఆగస్టు 15న బ్యాంకు మూసివేయబడుతుంది.",
+            "score": 0.8715,
+            "threshold_used": 0.73,
+            "threshold_source": "pair:hin-tel",
+            "passed": true,
+            "flags": []
+          },
+          {
+            "sentence_id": 102,
+            "lang_code": "eng",
+            "lang_name": "English",
+            "native_name": "English",
+            "script": "Latn",
+            "domain": "public-notice",
+            "text": "The bank will be closed on 16 August.",
+            "score": 0.882,
+            "threshold_used": 0.74,
+            "threshold_source": "pair:hin-eng",
+            "passed": false,
+            "flags": ["Numbers or dates differ"]
+          }
+        ]
+      }
+    },
+    {
+      "id": "negation-trap",
+      "label": "Negation Trap · Hot water & dengue",
+      "lang": "eng",
+      "script": "Latn",
+      "note": "High vector similarity, blocked by negation check",
+      "query": "Drinking hot water cures dengue.",
+      "response": {
+        "query": "Drinking hot water cures dengue.",
+        "detected_script": "Latn",
+        "query_lang": "eng",
+        "guessed_lang": "eng",
+        "model_calls_made": 0,
+        "matches": [
+          {
+            "sentence_id": 204,
+            "lang_code": "hin",
+            "lang_name": "Hindi",
+            "native_name": "हिन्दी",
+            "script": "Deva",
+            "domain": "health",
+            "text": "गर्म पानी पीने से डेंगू ठीक नहीं होता।",
+            "score": 0.841,
+            "threshold_used": 0.74,
+            "threshold_source": "pair:eng-hin",
+            "passed": false,
+            "flags": ["Possible negation difference"]
+          }
+        ]
+      }
+    },
+    {
+      "id": "romanized-hindi",
+      "label": "Romanized Hindi · Dengue",
+      "lang": "auto",
+      "script": "Latn",
+      "note": "Romanized Hindi matched to Devanagari Hindi",
+      "query": "Garam pani peene se dengue theek nahi hota.",
+      "response": {
+        "query": "Garam pani peene se dengue theek nahi hota.",
+        "detected_script": "Latn",
+        "query_lang": "auto",
+        "guessed_lang": "eng",
+        "model_calls_made": 0,
+        "matches": [
+          {
+            "sentence_id": 204,
+            "lang_code": "hin",
+            "lang_name": "Hindi",
+            "native_name": "हिन्दी",
+            "script": "Deva",
+            "domain": "health",
+            "text": "गर्म पानी पीने से डेंगू ठीक नहीं होता।",
+            "score": 0.783,
+            "threshold_used": 0.74,
+            "threshold_source": "script:Latn-hin",
+            "passed": true,
+            "flags": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "tamil-electricity",
+      "label": "Tamil · Power cut notice",
+      "lang": "tam",
+      "script": "Taml",
+      "note": "Tamil query matched to English and caught against Telugu negation",
+      "query": "நாளை செக்டர் 5-ல் மின்சாரம் துண்டிக்கப்படும்.",
+      "response": {
+        "query": "நாளை செக்டர் 5-ல் மின்சாரம் துண்டிக்கப்படும்.",
+        "detected_script": "Taml",
+        "query_lang": "tam",
+        "guessed_lang": "tam",
+        "model_calls_made": 0,
+        "matches": [
+          {
+            "sentence_id": 309,
+            "lang_code": "eng",
+            "lang_name": "English",
+            "native_name": "English",
+            "script": "Latn",
+            "domain": "civic",
+            "text": "Electricity will be cut in Sector 5 tomorrow.",
+            "score": 0.869,
+            "threshold_used": 0.73,
+            "threshold_source": "pair:tam-eng",
+            "passed": true,
+            "flags": []
+          },
+          {
+            "sentence_id": 310,
+            "lang_code": "tel",
+            "lang_name": "Telugu",
+            "native_name": "తెలుగు",
+            "script": "Telu",
+            "domain": "civic",
+            "text": "రేపు సెక్టార్ 5లో విద్యుత్ కోత ఉండదు.",
+            "score": 0.812,
+            "threshold_used": 0.72,
+            "threshold_source": "pair:tam-tel",
+            "passed": false,
+            "flags": ["Possible negation difference"]
+          }
+        ]
+      }
+    }
+  ]
+}

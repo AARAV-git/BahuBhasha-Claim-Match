@@ -1,0 +1,8 @@
+{
+  "total_calls": 0,
+  "network_calls": 0,
+  "cache_hits": 0,
+  "total_texts": 0,
+  "avg_latency_ms": 0.0,
+  "cached_vectors": 0
+}

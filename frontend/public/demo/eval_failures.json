@@ -1,0 +1,26 @@
+{
+  "failures": [
+    {
+      "category": "same_topic",
+      "lang_a": "eng",
+      "lang_b": "hin",
+      "text_a": "The government is giving free laptops to students.",
+      "text_b": "सरकार छात्रों को मुफ्त साइकिल दे रही है।",
+      "score": 0.812,
+      "threshold": 0.74,
+      "flags": [],
+      "explanation": "Both sentences share identical structure ('free X to students'); rule checks only inspect numbers and negation, not noun swaps (laptops vs bicycles)."
+    },
+    {
+      "category": "romanized",
+      "lang_a": "hin",
+      "lang_b": "hin",
+      "text_a": "Kal school band rahega.",
+      "text_b": "कल स्कूल बंद रहेगा।",
+      "score": 0.684,
+      "threshold": 0.74,
+      "flags": [],
+      "explanation": "Short romanized phrases have lower cosine similarity with Devanagari than full-sentence translations."
+    }
+  ]
+}

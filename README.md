@@ -72,3 +72,6 @@ The API key works only during the event. Afterwards, already cached text still w
 - **IN22-Gen** by AI4Bharat ([dataset](https://huggingface.co/datasets/ai4bharat/IN22-Gen)), CC BY 4.0. Gala et al., *IndicTrans2*, TMLR 2023.
 - **Param 2 Embedding** by BharatGen.
 - AI coding tools were used to write the code; none runs inside the product.
+
+## Live demo
+- Deployed on AWS ECS Express Mode (`ap-southeast-2`): https://ba-d848924d20314152801c6ea1225a15dc.ecs.ap-southeast-2.on.aws

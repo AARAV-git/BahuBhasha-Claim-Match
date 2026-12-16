@@ -2,11 +2,27 @@
 
 import hashlib
 import os
+import pathlib
 import sqlite3
 import unicodedata
 from typing import Any
 
 from backend.db.models import SCHEMA
+
+
+def _load_dotenv() -> None:
+    env_path = pathlib.Path(".env")
+    if not env_path.exists():
+        return
+    for line in env_path.read_text(encoding="utf-8").splitlines():
+        line = line.strip()
+        if not line or line.startswith("#") or "=" not in line:
+            continue
+        k, v = line.split("=", 1)
+        os.environ.setdefault(k.strip(), v.strip())
+
+
+_load_dotenv()
 
 DEFAULT_DB_PATH = os.getenv("DB_PATH", "data/store/bahubhasha.db")
 

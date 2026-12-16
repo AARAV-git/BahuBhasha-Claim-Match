@@ -18,32 +18,41 @@ The only model is **Param 2 Embedding** (`param2-embedding`). No LLM, other embe
 |---|---|---|---|
 | 1 | Indexing (`make embed`) | Dataset sentences not yet cached, up to 32 per request | `index` |
 | 2 | Match (`POST /api/search`) | The user's message | `live` |
-| 3 | Stories (`POST /api/cluster`) | The new message, then earlier story messages (normally already cached) | `live` |
+| 3 | Stories (`POST /api/items`) | The new message, then earlier story messages (normally already cached) | `live` / `cluster` |
 | 4 | Evaluation (`make eval`) | The two sentences of each hand-written pair | `eval` |
 | 5 | Manual live test (`pytest -m live`) | One word, "नमस्ते" | `live` (temporary database) |
 
 - Cached text makes no call.
-- HTTP 429 and server errors are retried, up to 6 attempts, and every attempt is logged.
+- HTTP 429 and server errors are retried, up to 4 attempts, and every attempt is logged.
 - Threshold calibration, ranking and the dataset metrics use stored vectors and make no calls.
 - Demo mode (`APP_MODE=demo`) makes no calls.
 
 ## How it works
 message → Param 2 vector → cosine similarity against stored vectors → threshold for that language pair → number and negation checks → results
 
-Stack: Python, FastAPI, NumPy, SQLite, and a plain HTML frontend.
+Stack: Python, FastAPI, NumPy, SQLite, and React + Vite + TypeScript (served from FastAPI static files).
 
 ## Evaluation
-Data is split by source passage: **dev** sets the thresholds, **test** is used only for the scores.
+Data is split by source passage: **dev** calibrates 506 language-pair thresholds, **test** is used only for the scores (`run_id=20261217-022107`).
 
-| Metric (test, average over language pairs) | Score |
+| Metric (test, average over 506 language pairs) | Score |
 |---|---|
-| Top-1 accuracy | _TO FILL_ |
-| Top-5 accuracy | _TO FILL_ |
-| Mean reciprocal rank | _TO FILL_ |
-| Recall at threshold | _TO FILL_ |
-| False-match rate | _TO FILL_ |
+| Top-1 accuracy | **96.95%** |
+| Top-5 accuracy | **99.78%** |
+| Mean reciprocal rank (MRR) | **0.9819** |
+| Recall at threshold | **90.40%** |
+| False-match rate | **7.74%** |
 
-Full per-pair results: `results/eval.csv`. We also include 4 hand-written English–Hindi pairs (same, changed number, negation, same topic). This is a sanity check, too small to support a general claim.
+Full per-pair results: `results/eval.csv` and `results/eval_summary.json`.
+
+### Hard-negative sanity check (15 hand-written pairs)
+| Category | Pairs | Model only | Model + number/negation checks |
+|---|---|---|---|
+| `same` | 5 | 100.0% | 80.0% |
+| `number` | 3 | 0.0% | **100.0%** |
+| `negation` | 3 | 0.0% | **66.7%** |
+| `romanized` | 2 | 100.0% | 100.0% |
+| `same_topic` | 2 | 0.0% | 0.0% |
 
 ## Run it
     pip install -r requirements.txt
@@ -56,13 +65,10 @@ The API key works only during the event. Afterwards, already cached text still w
 
 ## Limitations
 - Number and negation checks are simple word lists covering only some languages.
-- Devanagari input is assumed to be Hindi when choosing a threshold.
+- When `Message language` is set to **Auto**, Unicode script detection chooses a script-group average threshold (Devanagari covers Hindi, Marathi, Nepali, Bodo, Dogri, Konkani, Maithili, Sanskrit, and Sindhi). Select the specific language in the dropdown for exact pair thresholds.
 - IN22-Gen is clean translated text, so results on noisy or romanized messages may be lower. This is not yet measured.
 
 ## Credits
 - **IN22-Gen** by AI4Bharat ([dataset](https://huggingface.co/datasets/ai4bharat/IN22-Gen)), CC BY 4.0. Gala et al., *IndicTrans2*, TMLR 2023.
 - **Param 2 Embedding** by BharatGen.
 - AI coding tools were used to write the code; none runs inside the product.
-
-## Live demo
-Optional: _add the link here or delete this section._

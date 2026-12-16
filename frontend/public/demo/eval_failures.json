@@ -6,21 +6,221 @@
       "lang_b": "hin",
       "text_a": "The government is giving free laptops to students.",
       "text_b": "सरकार छात्रों को मुफ्त साइकिल दे रही है।",
-      "score": 0.812,
-      "threshold": 0.74,
+      "score": 0.8425,
+      "threshold": 0.829,
       "flags": [],
-      "explanation": "Both sentences share identical structure ('free X to students'); rule checks only inspect numbers and negation, not noun swaps (laptops vs bicycles)."
+      "explanation": "Expected no match, but got similarity 0.843 vs threshold 0.829."
     },
     {
-      "category": "romanized",
-      "lang_a": "hin",
+      "category": "same_topic",
+      "lang_a": "eng",
       "lang_b": "hin",
-      "text_a": "Kal school band rahega.",
-      "text_b": "कल स्कूल बंद रहेगा।",
-      "score": 0.684,
-      "threshold": 0.74,
+      "text_a": "Free bus travel for women starts Monday.",
+      "text_b": "महिलाओं के लिए मुफ्त ट्रेन यात्रा सोमवार से शुरू होगी।",
+      "score": 0.9086,
+      "threshold": 0.829,
       "flags": [],
-      "explanation": "Short romanized phrases have lower cosine similarity with Devanagari than full-sentence translations."
+      "explanation": "Expected no match, but got similarity 0.909 vs threshold 0.829."
+    },
+    {
+      "category": "same",
+      "lang_a": "eng",
+      "lang_b": "hin",
+      "text_a": "Train 12951 is delayed by 2 hours.",
+      "text_b": "ट्रेन 12951 दो घंटे की देरी से चल रही है।",
+      "score": 0.978,
+      "threshold": 0.829,
+      "flags": [
+        "Numbers or dates differ"
+      ],
+      "explanation": "Expected match, but got similarity 0.978 vs threshold 0.829."
+    },
+    {
+      "category": "negation",
+      "lang_a": "eng",
+      "lang_b": "tel",
+      "text_a": "Electricity will be cut in Sector 5 tomorrow.",
+      "text_b": "రేపు సెక్టార్ 5లో విద్యుత్ కోత ఉండదు.",
+      "score": 0.9322,
+      "threshold": 0.7903,
+      "flags": [],
+      "explanation": "Expected no match, but got similarity 0.932 vs threshold 0.790."
+    },
+    {
+      "category": "crosslingual_top1_miss",
+      "lang_a": "asm",
+      "lang_b": "mni",
+      "text_a": "এইখিনি এটা শুকানে গুড়ি কৰা সজুঁলি বা এটা শিলৰ খুন্দনাত গুড়ি কৰি লওক।",
+      "text_b": "ꯅꯍꯥꯛꯅ ꯀꯣꯏꯗꯥꯅꯕ ꯑꯁꯥꯡꯕ ꯀꯣꯟ ꯑꯃꯗ ꯑꯈꯦꯠꯄ ꯌꯨꯕꯤꯗꯨ ꯆꯥꯃꯁ ꯑꯃ ꯍꯥꯞꯆꯟꯗꯨꯅ ꯍꯧꯕ ꯌꯥꯏ, ꯃꯗꯨꯒꯤ ꯃꯇꯨꯡꯗ ꯐꯖꯅ ꯇꯣꯠꯂꯕ ꯆꯦꯡꯅ ꯁꯦꯝꯕ ꯌꯥꯝ ꯍꯥꯞꯆꯜꯂꯨ꯫",
+      "score": 0.6835,
+      "threshold": 0.6818,
+      "flags": [],
+      "explanation": "Top-1 retrieved sentence_id=35 (0.683) beat true translation sentence_id=7 (0.682)."
+    },
+    {
+      "category": "crosslingual_top1_miss",
+      "lang_a": "asm",
+      "lang_b": "pan",
+      "text_a": "যেতিয়া আপুনি পাত্রটোত চাউলৰ গুড়ি ভৰায়, মাজে মাজে আপুনি অলপ অলপ ৰুকি থোৱা নাৰিকল যোগ কৰিব পাৰে।",
+      "text_b": "ਤੁਸੀ ਇੱਕ ਚਮਚ ਭਰ ਕੇ ਨਾਰੀਅਲ ਦਾ ਬੁਰਾਦਾ ਸਲੰਨਡਰ ਆਕਾਰ ਵਾਲੇ ਬਾਂਡੇ ਵਿੱਚ ਪਾਓ ਅਤੇ ਇਸ ਤੋ ਬਾਅਦ ਚਾਵਲ ਦਾ ਆਟਾ ਚੰਗੀ ਤਰ੍ਹਾ ਮਿਲਾਓ I",
+      "score": 0.8242,
+      "threshold": 0.7854,
+      "flags": [],
+      "explanation": "Top-1 retrieved sentence_id=35 (0.824) beat true translation sentence_id=34 (0.785)."
+    },
+    {
+      "category": "crosslingual_top1_miss",
+      "lang_a": "asm",
+      "lang_b": "sat",
+      "text_a": "নগদযোগ্যতাই সেই পৰিসৰটোক বুজায় যিটোলেকে হ্ৰস্বকালীন জাননীত প্রায় সম্পূর্ণ বজাৰ মূল্যত বিত্তীয় সম্পত্তিসমূহ বিক্রী কৰিব পৰা যায়।",
+      "text_b": "ᱢᱟᱨᱠᱮᱴᱼᱠᱞᱤᱭᱟᱨᱤᱝ ᱠᱟᱹᱣᱰᱤ ᱫᱚ ᱚᱱᱟ ᱠᱟᱹᱣᱰᱤ ᱨᱮᱭᱟᱜ ᱥᱚᱢᱟᱱ ᱪᱟᱹᱦᱤᱫᱟ ᱥᱟᱨᱵᱷᱟᱨᱠᱟᱹᱨᱤ ᱞᱟᱹᱜᱛᱤᱭᱟᱱᱟᱜ ᱦᱚᱛᱮᱛᱮ ᱜᱚᱴᱟᱞᱚᱜ ᱠᱟᱱᱟ ᱾",
+      "score": 0.7653,
+      "threshold": 0.7236,
+      "flags": [],
+      "explanation": "Top-1 retrieved sentence_id=62 (0.765) beat true translation sentence_id=48 (0.724)."
+    },
+    {
+      "category": "crosslingual_top1_miss",
+      "lang_a": "asm",
+      "lang_b": "snd",
+      "text_a": "বর্তমানৰ অর্থনৈতিক আলোচনাসমূহ যথেষ্ট পৰিমাণে সামাজিক আৰু অর্থনৈতিক পাৰদৰ্শিতাৰ মাজৰ এক সন্তুলনৰ প্রতি ঢাল খোৱা আৰু ই কিছু পৰিমাণে পৰিৱেশমূলক সাফল্যৰ সৈতে সেইবোৰৰ পাৰস্পৰিক ক্ৰিয়া-প্ৰতিক্ৰিয়াক উপেক্ষা কৰে।",
+      "text_b": "मौजूदह वक्त में, तरक्की अकाउंटिंग, मुख्य तोर ते आर्थिक कारकिरदगी (तरक्की अघि, जी.डी.पी. जे सेकड़े तोर माली घाटो, जी.डी.पी. जे सेकड़े तोर सरकारी कर्ज़, जी.डी.पी. जे सेकड़े तोर टैक्स आमदनी वगैरह) ऐं सामाजिक कारकिरदगी (गरीबी, नाबराबरी, रोज़गार जी सतह, आबादीअ जी खोराक सतह) ते मरकोज़ आहे।",
+      "score": 0.7202,
+      "threshold": 0.7157,
+      "flags": [],
+      "explanation": "Top-1 retrieved sentence_id=69 (0.720) beat true translation sentence_id=70 (0.716)."
+    },
+    {
+      "category": "crosslingual_top1_miss",
+      "lang_a": "ben",
+      "lang_b": "brx",
+      "text_a": "নির্দিষ্ট মূল্যে চাহিদার সমান যোগানের প্রয়োজন দ্বারা ভারসাম্য মূল্যটি নির্ধারিত হয়।",
+      "text_b": "बे मडेलनि समानथायफोरा जगाय आरो बिनायनि थाखोखौ बेसेन आरो गुबुन सोलायस्लुफोरनि (बिदिन्थि महरै, आइ) हाबा महरै थि खालामो।",
+      "score": 0.8178,
+      "threshold": 0.802,
+      "flags": [],
+      "explanation": "Top-1 retrieved sentence_id=63 (0.818) beat true translation sentence_id=62 (0.802)."
+    },
+    {
+      "category": "crosslingual_top1_miss",
+      "lang_a": "ben",
+      "lang_b": "guj",
+      "text_a": "পাত্রের মধ্যে চালের গুঁড়ো যোগ করার সময়, তার মাঝে, অল্প পরিমাণ কোরা নারকেলও যোগ করতে পারেন।",
+      "text_b": "તમે છીણેલા નાળીયેરને નળાકાર પાત્રમાં ઉમેરીને શરૂઆત કરી શકો છો, ત્યારબાદ સારી રીતે મિશ્રિત ચોખાનો લોટ ઉમેરો.",
+      "score": 0.8061,
+      "threshold": 0.7847,
+      "flags": [],
+      "explanation": "Top-1 retrieved sentence_id=35 (0.806) beat true translation sentence_id=34 (0.785)."
+    },
+    {
+      "category": "crosslingual_top1_miss",
+      "lang_a": "ben",
+      "lang_b": "kas",
+      "text_a": "পাত্রের মধ্যে চালের গুঁড়ো যোগ করার সময়, তার মাঝে, অল্প পরিমাণ কোরা নারকেলও যোগ করতে পারেন।",
+      "text_b": "ییٚلہِ گنڈٕ ہنا تلنہٕ یِن اتھ منٛز ترٛٲوِو لیٔدٕرِ سۭتۍ مصالہٕ مٔتھِتھ ماز تہٕ کٮ۪نٛہہ کالس روٗزِو تلان یوٚتام سورُے مصالہٕ مازس منٛز اژِ لگ بھگ پانٛژِ پٮ۪ٹھے شٮ۪ن مِنٛٹن تام۔",
+      "score": 0.6509,
+      "threshold": 0.6289,
+      "flags": [],
+      "explanation": "Top-1 retrieved sentence_id=11 (0.651) beat true translation sentence_id=34 (0.629)."
+    },
+    {
+      "category": "crosslingual_top1_miss",
+      "lang_a": "ben",
+      "lang_b": "mni",
+      "text_a": "এই সবগুলোকে একটা শুকনো জাঁতাকল বা শিলনোড়ায় গুঁড়ো করুন।",
+      "text_b": "ꯄꯦꯛ ꯇꯧꯔꯕ ꯑꯃꯁꯨꯡ ꯀꯦꯟ ꯇꯧꯔꯕ ꯆꯤꯟꯖꯥꯛꯀꯤ ꯄꯣꯠꯂꯝꯁꯤꯡ ꯄꯨꯝꯅꯃꯛꯇ ꯂꯤꯔꯒ ꯊꯝꯕꯗ ꯁꯤꯖꯤꯟꯅꯕ ꯊꯨꯝ ꯌꯥꯎꯕꯅ ꯃꯔꯝ ꯑꯣꯏꯗꯨꯅ ꯁꯣꯗꯤꯌꯝꯒꯤ ꯋꯥꯡ ꯌꯥꯝꯅ ꯋꯥꯡꯉꯤ꯫",
+      "score": 0.6519,
+      "threshold": 0.6235,
+      "flags": [],
+      "explanation": "Top-1 retrieved sentence_id=81 (0.652) beat true translation sentence_id=7 (0.623)."
+    },
+    {
+      "category": "crosslingual_top1_miss",
+      "lang_a": "ben",
+      "lang_b": "pan",
+      "text_a": "এই সবগুলোকে একটা শুকনো জাঁতাকল বা শিলনোড়ায় গুঁড়ো করুন।",
+      "text_b": "ਤੁਸੀ ਇੱਕ ਚਮਚ ਭਰ ਕੇ ਨਾਰੀਅਲ ਦਾ ਬੁਰਾਦਾ ਸਲੰਨਡਰ ਆਕਾਰ ਵਾਲੇ ਬਾਂਡੇ ਵਿੱਚ ਪਾਓ ਅਤੇ ਇਸ ਤੋ ਬਾਅਦ ਚਾਵਲ ਦਾ ਆਟਾ ਚੰਗੀ ਤਰ੍ਹਾ ਮਿਲਾਓ I",
+      "score": 0.7537,
+      "threshold": 0.7333,
+      "flags": [],
+      "explanation": "Top-1 retrieved sentence_id=35 (0.754) beat true translation sentence_id=7 (0.733)."
+    },
+    {
+      "category": "crosslingual_top1_miss",
+      "lang_a": "ben",
+      "lang_b": "sat",
+      "text_a": "পাত্রের মধ্যে চালের গুঁড়ো যোগ করার সময়, তার মাঝে, অল্প পরিমাণ কোরা নারকেলও যোগ করতে পারেন।",
+      "text_b": "ᱟᱢ ᱫᱚ ᱱᱚᱞ ᱞᱮᱠᱟᱱ ᱯᱟᱛᱨᱚ ᱨᱮ ᱢᱤᱫ ᱪᱟᱢᱚᱪ ᱯᱮᱨᱮᱡ ᱜᱩᱱᱰᱟᱹ ᱱᱟᱹᱲᱠᱚᱲ ᱢᱮᱥᱟᱭᱮᱢ ᱮᱛᱚᱦᱚᱯ ᱫᱟᱲᱤᱭᱟᱜᱼᱟ, ᱤᱱᱟᱹ ᱛᱟᱭᱚᱢ ᱢᱚᱥᱛᱮ ᱢᱮᱥᱟ ᱪᱟᱣᱞᱮ ᱨᱮᱭᱟᱜ ᱜᱩᱱᱰᱟᱹᱢ ᱢᱮᱥᱟᱭᱟ ᱾",
+      "score": 0.7711,
+      "threshold": 0.7631,
+      "flags": [],
+      "explanation": "Top-1 retrieved sentence_id=35 (0.771) beat true translation sentence_id=34 (0.763)."
+    },
+    {
+      "category": "crosslingual_top1_miss",
+      "lang_a": "ben",
+      "lang_b": "snd",
+      "text_a": "পাত্রের মধ্যে চালের গুঁড়ো যোগ করার সময়, তার মাঝে, অল্প পরিমাণ কোরা নারকেলও যোগ করতে পারেন।",
+      "text_b": "तव्हां वेलण शिकल जी बरणीअ में, हिक चुमचो कदूकस कयल नारेल विझण खां शुरू करे सघं॒दा आहियो, इन खां पोइ चगीं॒अ तरह मिलायल चांवरन जो अटो विझी सघं॒दा अहियो।",
+      "score": 0.7427,
+      "threshold": 0.714,
+      "flags": [],
+      "explanation": "Top-1 retrieved sentence_id=35 (0.743) beat true translation sentence_id=34 (0.714)."
+    },
+    {
+      "category": "crosslingual_top1_miss",
+      "lang_a": "brx",
+      "lang_b": "gom",
+      "text_a": "हाथाइ-फोजोबनाय राङा बै राङावनो दाबि खालामनायखौ समानै सुफुंनायनि गोनांथिजों थि खालामजायो।",
+      "text_b": "सामक्या कमी वेळाची चत्राय दिवन बाजारांत चलता ताचे कितल्या लागिंच्या दरान अर्थीक मालमत्ता विकपाक जाता ती मोडणी.",
+      "score": 0.7588,
+      "threshold": 0.7507,
+      "flags": [],
+      "explanation": "Top-1 retrieved sentence_id=48 (0.759) beat true translation sentence_id=62 (0.751)."
+    },
+    {
+      "category": "crosslingual_top1_miss",
+      "lang_a": "brx",
+      "lang_b": "kas",
+      "text_a": "आबाद दैखांनायनि सिगां आरो आबाद दैखांनायनि उननि आखुथाइफोरनि थाखाय दाहारफोरा दै सारनाय, नाङि हाग्राखौ फुनाय, आबाद दैखांनाय, बासिनाय, ख्रस खालामनाय आरो गावगावनि फामुनि दिहुन्नायनि रोगानायखौ लाफाजोबो।",
+      "text_b": "زراعتس تہٕ اتھ سۭتہِ وابستہٕ کامٮ۪ن خٲطرٕ درمِیٲنی تہٕ زیٖٹھِس مٗدتس باپت دِنہٕ ینہٕ والٮ۪ن قرضن منٛز یِن زرعی مِشیٖنہٕ انٛنہٕ، آبپٲشی، تہٕ کھہن منٛز کرنہٕ ینہٕ واجنہِ باقٕے ترقیٲتی کامہِ شٲمِل کرنہٕ۔",
+      "score": 0.8277,
+      "threshold": 0.806,
+      "flags": [],
+      "explanation": "Top-1 retrieved sentence_id=59 (0.828) beat true translation sentence_id=58 (0.806)."
+    },
+    {
+      "category": "crosslingual_top1_miss",
+      "lang_a": "brx",
+      "lang_b": "mni",
+      "text_a": "बेखौ बानायनाया दोरोङारियै बासता वाजाजों खालामजायो, एबा गाहाय संग्राजों, क'र्ट अफ वाजाफोरनि मददजों, एबा संग्राफोरजों।",
+      "text_b": "ꯅꯍꯥꯛꯅ ꯀꯣꯏꯗꯥꯅꯕ ꯑꯁꯥꯡꯕ ꯀꯣꯟ ꯑꯃꯗ ꯑꯈꯦꯠꯄ ꯌꯨꯕꯤꯗꯨ ꯆꯥꯃꯁ ꯑꯃ ꯍꯥꯞꯆꯟꯗꯨꯅ ꯍꯧꯕ ꯌꯥꯏ, ꯃꯗꯨꯒꯤ ꯃꯇꯨꯡꯗ ꯐꯖꯅ ꯇꯣꯠꯂꯕ ꯆꯦꯡꯅ ꯁꯦꯝꯕ ꯌꯥꯝ ꯍꯥꯞꯆꯜꯂꯨ꯫",
+      "score": 0.6902,
+      "threshold": 0.6712,
+      "flags": [],
+      "explanation": "Top-1 retrieved sentence_id=35 (0.690) beat true translation sentence_id=17 (0.671)."
+    },
+    {
+      "category": "crosslingual_top1_miss",
+      "lang_a": "brx",
+      "lang_b": "pan",
+      "text_a": "नोंथाङा जेरै दुंग्रायाव माइरं गुनदैखौ होगोन, गेजेर गेजेराव नोंथाङा हुखनाय नालेंखरखौबो इसे इसे होफानो हागोन।",
+      "text_b": "ਤੁਸੀ ਇੱਕ ਚਮਚ ਭਰ ਕੇ ਨਾਰੀਅਲ ਦਾ ਬੁਰਾਦਾ ਸਲੰਨਡਰ ਆਕਾਰ ਵਾਲੇ ਬਾਂਡੇ ਵਿੱਚ ਪਾਓ ਅਤੇ ਇਸ ਤੋ ਬਾਅਦ ਚਾਵਲ ਦਾ ਆਟਾ ਚੰਗੀ ਤਰ੍ਹਾ ਮਿਲਾਓ I",
+      "score": 0.7772,
+      "threshold": 0.7656,
+      "flags": [],
+      "explanation": "Top-1 retrieved sentence_id=35 (0.777) beat true translation sentence_id=34 (0.766)."
+    },
+    {
+      "category": "crosslingual_top1_miss",
+      "lang_a": "brx",
+      "lang_b": "sat",
+      "text_a": "आथिखालनि रांखान्थियारि सावरायनायफोरा जोबोदैनो समाज आरो रांखन्थियारि दिन्थिफुंनायनि गेजेराव मोनसे समानथाइनि फारसे गंग्लायनाय आरो बिसोरनि मिथिंगायारि दिन्थिनायजों रायज्लायनायफोरखौ इसे नेवसियो।",
+      "text_b": "ᱱᱟᱦᱟᱜ ᱡᱩᱜᱨᱮ, ᱵᱟᱹᱲᱛᱤ ᱨᱮᱭᱟᱜ ᱦᱤᱥᱟᱹᱵ ᱢᱩᱲᱩᱫ ᱠᱟᱭᱛᱮ ᱠᱟᱹᱣᱰᱤ ᱠᱟᱹᱢᱤᱫᱟᱲᱮ (ᱦᱟᱹᱲᱛᱤᱜ ᱫᱚᱨ, ᱡᱤᱰᱤᱯᱤ ᱨᱮᱭᱟᱜ ᱥᱟᱭᱠᱟᱲᱟ ᱞᱮᱠᱟᱛᱮ ᱠᱷᱟᱡᱱᱟ ᱠᱚᱢ, ᱡᱤᱰᱤᱯᱤ ᱨᱮᱭᱟᱜ ᱥᱟᱭᱠᱟᱲᱟ ᱞᱮᱠᱟᱛᱮ ᱠᱚᱨ ᱠᱷᱟᱡᱱᱟ ᱮᱢᱟᱱ) ᱟᱨ ᱥᱟᱶᱛᱟᱨᱤ ᱠᱟᱹᱢᱤ ᱫᱟᱲᱮ ( ᱨᱮᱸᱜᱮᱡ, ᱵᱟᱝ ᱥᱚᱢᱟᱱ, ᱠᱟᱹᱢᱤᱴᱷᱟᱶ ᱨᱮᱭᱟᱜ ᱜᱟᱛᱟᱠ, ᱦᱚᱲᱞᱮᱠᱷᱟ ᱨᱮᱭᱟᱜ ᱯᱩᱥᱴᱤ ᱛᱷᱟᱨ, ᱮᱢᱟᱱ )",
+      "score": 0.7626,
+      "threshold": 0.7517,
+      "flags": [],
+      "explanation": "Top-1 retrieved sentence_id=69 (0.763) beat true translation sentence_id=70 (0.752)."
     }
   ]
 }

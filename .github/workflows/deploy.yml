@@ -29,22 +29,20 @@ jobs:
 
   deploy:
     needs: test
-    # Skipped until AWS variables are configured in GitHub Actions Variables
-    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && vars.AWS_ROLE_ARN != ''
+    # Skipped until AWS_REGION is configured in GitHub Actions Variables
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && vars.AWS_REGION != ''
     runs-on: ubuntu-latest
     permissions:
       contents: read
-      id-token: write
     concurrency:
       group: deploy
       cancel-in-progress: false
-    env:
-      AWS_STS_REGIONAL_ENDPOINTS: regional
     steps:
       - uses: actions/checkout@v4
       - uses: aws-actions/configure-aws-credentials@v4
         with:
-          role-to-assume: ${{ vars.AWS_ROLE_ARN }}
+          aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
           aws-region: ${{ vars.AWS_REGION }}
       - id: ecr
         uses: aws-actions/amazon-ecr-login@v2

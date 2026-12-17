@@ -83,7 +83,7 @@ export function MatchPage({ examples, onSwitchToDemo, onNavigateEval }: Props) {
                 <strong>
                   {matchedCount > 0
                     ? `Same story found in ${matchedCount} language${matchedCount === 1 ? "" : "s"}`
-                    : "No confirmed cross-lingual match above threshold"}
+                    : `No exact story above cutoff — showing ${result.matches.length} closest semantic matches below`}
                 </strong>
                 <div className="small muted">
                   Detected script: {result.detected_script} · Query language:{" "}

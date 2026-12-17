@@ -25,7 +25,10 @@ export function App() {
     <>
       <header className="topbar">
         <div className="topbar-inner">
-          <span className="brand">BahuBhasha Claim Match</span>
+          <span className="brand" style={{ display: "inline-flex", alignItems: "center", gap: 10 }}>
+            <img src="/icon.png" alt="" width={28} height={28} style={{ borderRadius: 6 }} />
+            BahuBhasha Claim Match
+          </span>
           <nav className="nav" aria-label="Main navigation">
             {TABS.map((t) => (
               <button
